@@ -40,4 +40,10 @@ footer{text-align:center;color:#8b8eb8;padding:40px;line-height:1.9;border-top:1
 <section class="section" id="about"><h2>About MidnightX</h2>
 <p style="color:#b9bce0;line-height:1.8;max-width:760px">MidnightX is an adults-only entertainment platform concept for movies and series. All posters shown are original AI-generated artwork. Content is intended strictly for viewers aged 18 and above.</p></section>
 <footer>© 2026 MidnightX • 18+ Only • All rights reserved</footer>
-</body></html>
+<script>window.FIREBASE_CONFIG={apiKey:"AIzaSyDPLwr6UfDCYQFbynRabODXZHAZrcAMl3Y",authDomain:"midnightx-f5b39.firebaseapp.com",projectId:"midnightx-f5b39",storageBucket:"midnightx-f5b39.firebasestorage.app",messagingSenderId:"740346548817",appId:"1:740346548817:web:de002e1b411ce340755e70"};</script><script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,getDocs,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db=getFirestore(initializeApp(window.FIREBASE_CONFIG));
+try{const s=await getDoc(doc(db,'settings','site'));if(s.exists()){const d=s.data();if(d.maint==='on')document.body.innerHTML='<h1 style="text-align:center;padding:100px">Site Maintenance</h1>';if(d.ad)document.querySelectorAll('.ad').forEach(a=>a.innerHTML=d.ad);}
+const q=await getDocs(collection(db,'movies'));if(!q.empty){document.querySelector('#movies .grid').innerHTML=q.docs.map(x=>{const m=x.data();return `<div class="card"><img src="${m.poster}"><div><span class="meta">${m.cat} • 18+</span><h3>${m.title}</h3><p>${m.desc||''}</p>${m.video?`<a href="${m.video}" style="color:#fda4af">▶ Watch</a>`:''}</div></div>`}).join('');}}catch(e){console.log(e)}
+</script></body></html>
